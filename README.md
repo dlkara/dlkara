@@ -8,6 +8,8 @@
 
 보안을 공부할 때부터 접근 통제에 관심을 두었습니다. 학부 때는 논문과 ISMS-P 모의 컨설팅에서 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정과 CI·브랜치 보호 규칙으로 직접 구현합니다.
 
+## Timeline
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/timeline-m-dark.svg" />
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/timeline-m-light.svg" />
