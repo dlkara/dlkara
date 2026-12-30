@@ -25,7 +25,6 @@ NM = os.path.join(HERE, "node_modules")
 HERO = dict(
     name="이현정",
     en="Hyunjung Lee",
-    roles="Backend · DevOps · Security",
     line="누가 무엇에 접근할 수 있는지부터 설계합니다.",
     sub="권한 설계부터 CI까지, 안전하게 굴러가는 서비스를 만듭니다.",
     # Phone version: lines broken by hand so they stay large.
@@ -160,7 +159,6 @@ def write(name, theme, content):
 # =====================================================================
 def hero(t):
     body = f'''<rect width="1280" height="412" rx="16" fill="{t['bg']}" fill-opacity="{t['op']}"/>
-<text x="1204" y="76" text-anchor="end" class="PD w500" font-size="24" fill="{t['muted']}">{E(HERO['roles'])}</text>
 <text x="68" y="194" class="PD w800" font-size="136" fill="{t['text']}" letter-spacing="-4">{E(HERO['name'])}<tspan class="w400" font-size="44" fill="{t['sub']}" dx="30" letter-spacing="0">{E(HERO['en'])}</tspan></text>
 <line x1="76" y1="242" x2="1204" y2="242" stroke="{t['line']}" stroke-width="2"/>
 <text x="76" y="310" class="PD w700" font-size="42" fill="{t['text']}" letter-spacing="-.5">{E(HERO['line'])}</text>
@@ -174,14 +172,12 @@ def hero_mobile(t):
     y_sub = 322 + len(HERO["line_m"]) * 52 + 10
     subs = "".join(f'<text x="45" y="{y_sub + i * 40}" class="PD w500" font-size="28" fill="{t["sub"]}">{E(s)}</text>'
                    for i, s in enumerate(HERO["sub_m"]))
-    y_roles = y_sub + len(HERO["sub_m"]) * 40 + 34
-    H = y_roles + 50
+    H = y_sub + (len(HERO["sub_m"]) - 1) * 40 + 52
     body = f'''<rect width="720" height="{H}" rx="16" fill="{t['bg']}" fill-opacity="{t['op']}"/>
 <text x="38" y="160" class="PD w800" font-size="118" fill="{t['text']}" letter-spacing="-3">{E(HERO['name'])}</text>
 <text x="44" y="218" class="PD w400" font-size="40" fill="{t['sub']}">{E(HERO['en'])}</text>
 <line x1="44" y1="258" x2="676" y2="258" stroke="{t['line']}" stroke-width="2"/>
-{lines}{subs}
-<text x="45" y="{y_roles}" class="PD w500" font-size="24" fill="{t['muted']}">{E(HERO['roles'])}</text>'''
+{lines}{subs}'''
     return svg(720, H, body, f"{HERO['name']} {HERO['en']}. {HERO['line']} {HERO['sub']}")
 
 
