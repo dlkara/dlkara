@@ -6,7 +6,6 @@
   <img src="./assets/hero-light.svg" width="100%" alt="이현정 Hyunjung Lee. 누가 무엇에 접근할 수 있는지부터 설계합니다. 권한 설계부터 CI까지, 안전하게 굴러가는 서비스를 만듭니다. Backend · DevOps · Security." />
 </picture>
 
-<a href="mailto:lhj020731@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-dark.svg" /><img src="./assets/contact-light.svg" height="34" alt="Email lhj020731@gmail.com" /></picture></a>
 
 ## About
 
@@ -22,35 +21,35 @@
 
 ## Projects
 
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-taki-m-dark.svg" />
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-taki-m-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-taki-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-taki-light.svg" />
-  <img src="./assets/project-taki-light.svg" width="100%" alt="01 TAKI. SKALA 최종 프로젝트, 5인 팀, 비공개 저장소. Python, FastAPI, LangGraph, Docker, Kubernetes." />
+  <img src="./assets/project-taki-light.svg" width="100%" alt="01 TAKI. SKALA 최종 프로젝트, 5인 팀, 비공개 저장소. Python, FastAPI, LangGraph, Docker, Kubernetes. 설계 문서·소스코드 보안 취약점 진단 서비스. DevOps/Infra·백엔드 담당, GitHub Actions CI와 브랜치 보호 룰셋 설정." />
 </picture>
+</p>
 
-설계 문서·소스코드 보안 취약점 진단 서비스. DevOps/Infra와 백엔드 담당, GitHub Actions CI와 브랜치 보호 룰셋 설정.
-
+<p>
 <a href="https://github.com/dlkara/DreamLens"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-m-dark.svg" />
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-dreamlens-m-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-dreamlens-light.svg" />
-  <img src="./assets/project-dreamlens-light.svg" width="100%" alt="02 DreamLens. 3인 팀, 팀장, 약 1개월. Django, MySQL, OpenAI API, FAISS." />
+  <img src="./assets/project-dreamlens-light.svg" width="100%" alt="02 DreamLens. 3인 팀, 팀장, 약 1개월. Django, MySQL, OpenAI API, FAISS. 꿈 해석과 기록 웹 서비스. LLM 꿈 해석 기능과 월별 리포트 구현." />
 </picture></a>
+</p>
 
-꿈 해석과 기록 웹 서비스. 팀장으로 LLM 해석 기능과 월별 리포트 구현.
-
+<p>
 <a href="https://github.com/dlkara/WEARUP"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-wearup-m-dark.svg" />
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-wearup-m-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/project-wearup-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/project-wearup-light.svg" />
-  <img src="./assets/project-wearup-light.svg" width="100%" alt="03 WEARUP. 3인 팀, PM, 약 5주. Spring Boot, Spring Security, MySQL, AWS." />
+  <img src="./assets/project-wearup-light.svg" width="100%" alt="03 WEARUP. 3인 팀, PM, 약 5주. Spring Boot, Spring Security, MySQL, AWS. 의류 구독·대여 서비스. Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현." />
 </picture></a>
-
-의류 구독·대여 서비스. Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현.
+</p>
 
 ## Tech Stack
 
@@ -85,7 +84,7 @@
 </p>
 
 <details>
-<summary><b>Experience · Certifications · Education</b></summary>
+<summary><h2>Experience &amp; Education</h2></summary>
 <br />
 
 **Research**
@@ -120,6 +119,8 @@
 
 </details>
 
----
+## Contact
 
-채용·협업 문의는 [lhj020731@gmail.com](mailto:lhj020731@gmail.com)으로 연락 주세요.
+채용·협업 문의는 메일로 연락 주세요.
+
+<a href="mailto:lhj020731@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-dark.svg" /><img src="./assets/contact-light.svg" height="34" alt="Email lhj020731@gmail.com" /></picture></a>
