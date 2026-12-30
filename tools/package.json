@@ -1,0 +1,10 @@
+{
+  "name": "profile-assets-tools",
+  "private": true,
+  "description": "Fonts and icons used by gen_assets.py",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.0.20",
+    "pretendard": "1.3.9",
+    "simple-icons": "11.15.0"
+  }
+}
