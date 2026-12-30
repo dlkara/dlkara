@@ -21,35 +21,20 @@
 
 ## Projects
 
-<p>
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-taki-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-taki-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-taki-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/project-taki-light.svg" />
-  <img src="./assets/project-taki-light.svg" width="100%" alt="01 TAKI. SKALA 최종 프로젝트, 5인 팀, 비공개 저장소. Python, FastAPI, LangGraph, Docker, Kubernetes. 설계 문서·소스코드 보안 취약점 진단 서비스. DevOps/Infra·백엔드 담당, GitHub Actions CI와 브랜치 보호 룰셋 설정." />
-</picture>
-</p>
+### <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-taki-dark.svg" /><img src="./assets/project-taki-light.svg" height="26" alt="TAKI" /></picture>
+설계 문서·소스코드 보안 취약점 진단 서비스 · SKALA 최종 프로젝트, 5인 팀, 비공개 저장소  
+DevOps/Infra·백엔드 담당. GitHub Actions CI와 브랜치 보호 룰셋 설정  
+`Python` `FastAPI` `LangGraph` `Docker` `Kubernetes`
 
-<p>
-<a href="https://github.com/dlkara/DreamLens"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-dreamlens-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/project-dreamlens-light.svg" />
-  <img src="./assets/project-dreamlens-light.svg" width="100%" alt="02 DreamLens. 3인 팀, 팀장, 약 1개월. Django, MySQL, OpenAI API, FAISS. 꿈 해석과 기록 웹 서비스. LLM 꿈 해석 기능과 월별 리포트 구현." />
-</picture></a>
-</p>
+### <a href="https://github.com/dlkara/DreamLens"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-dark.svg" /><img src="./assets/project-dreamlens-light.svg" height="26" alt="DreamLens" /></picture></a>
+꿈 해석과 기록 웹 서비스 · 3인 팀, 팀장, 약 1개월  
+LLM 꿈 해석 기능과 월별 리포트 구현  
+`Django` `MySQL` `OpenAI API` `FAISS`
 
-<p>
-<a href="https://github.com/dlkara/WEARUP"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-wearup-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-wearup-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-wearup-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/project-wearup-light.svg" />
-  <img src="./assets/project-wearup-light.svg" width="100%" alt="03 WEARUP. 3인 팀, PM, 약 5주. Spring Boot, Spring Security, MySQL, AWS. 의류 구독·대여 서비스. Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현." />
-</picture></a>
-</p>
+### <a href="https://github.com/dlkara/WEARUP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-wearup-dark.svg" /><img src="./assets/project-wearup-light.svg" height="26" alt="WEARUP" /></picture></a>
+의류 구독·대여 서비스 · 3인 팀, PM, 약 5주  
+Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현  
+`Spring Boot` `Spring Security` `MySQL` `AWS`
 
 ## Tech Stack
 

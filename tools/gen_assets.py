@@ -44,15 +44,9 @@ TIMELINE = [
     ("2026", ["SKALA 4기", "TAKI", "리눅스마스터"]),
 ]
 
-# (file name, number, title, team info, stack, what it is, what I did).
-PROJECTS = [
-    ("project-taki", "01", "TAKI", "SKALA 최종 프로젝트 · 5인 팀 · 비공개", "Python  FastAPI  LangGraph  Docker  K8s",
-     "설계 문서·소스코드 보안 취약점 진단 서비스", "DevOps/Infra·백엔드 담당. GitHub Actions CI와 브랜치 보호 룰셋 설정"),
-    ("project-dreamlens", "02", "DreamLens", "3인 팀 · 팀장 · 약 1개월", "Django  MySQL  OpenAI API  FAISS",
-     "꿈 해석과 기록 웹 서비스", "LLM 꿈 해석 기능과 월별 리포트 구현"),
-    ("project-wearup", "03", "WEARUP", "3인 팀 · PM · 약 5주", "Spring Boot  Spring Security  MySQL  AWS",
-     "의류 구독·대여 서비스", "Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현"),
-]
+# Project names, drawn in the accent colour (README text cannot be coloured).
+# The description, team info and stack live in README.md.
+PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
 
 # Tech chips: (label, simple-icons slug or None for a letter tile). Links live in README.md.
 STACK = [
@@ -245,57 +239,12 @@ def timeline_mobile(t):  # phone: rows of three
 
 
 # =====================================================================
-# Project bands
+# Project names
 # =====================================================================
-def wrap(s, fs, maxw):
-    """Greedy word wrap by measured width."""
-    lines, cur = [], ""
-    for word in s.split(" "):
-        cand = f"{cur} {word}".strip()
-        if cur and text_w(cand, fs) > maxw:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = cand
-    return lines + [cur]
-
-
-def band(t, num, title, meta, stack, desc, role):  # desktop: team info top-right, description below
-    for txt, fs in ((desc, 28), (role, 23)):
-        if text_w(txt, fs) > 1280 - 2 * 48:
-            raise ValueError(f"project text too wide: {txt!r}")
-    body = f'''<rect width="1280" height="262" rx="14" fill="{t['bg']}" fill-opacity="{t['op']}"/>
-<text x="48" y="90" class="PD w800" font-size="56" fill="{t['acc']}">{num}</text>
-<text x="160" y="66" class="PD w700" font-size="44" fill="{t['text']}" letter-spacing="-.5">{E(title)}</text>
-<text x="162" y="106" class="JB w400" font-size="21" fill="{t['muted']}" xml:space="preserve">{E(stack)}</text>
-<text x="1232" y="62" text-anchor="end" class="PD w500" font-size="24" fill="{t['sub']}">{E(meta)}</text>
-<line x1="48" y1="140" x2="1232" y2="140" stroke="{t['line']}" stroke-width="1.5"/>
-<text x="48" y="190" class="PD w600" font-size="28" fill="{t['text']}">{E(desc)}</text>
-<text x="48" y="230" class="PD w500" font-size="23" fill="{t['sub']}">{E(role)}</text>'''
-    return svg(1280, 262, body, f"{num} {title}. {meta}. {stack}. {desc}. {role}")
-
-
-def band_mobile(t, num, title, meta, stack, desc, role):  # phone: narrow and taller
-    maxw = 640 - 64
-    d_lines, r_lines = wrap(desc, 30, maxw), wrap(role, 26, maxw)
-    y = 244
-    parts = []
-    for ln in d_lines:
-        y += 42
-        parts.append(f'<text x="32" y="{y}" class="PD w600" font-size="30" fill="{t["text"]}">{E(ln)}</text>')
-    y += 6
-    for ln in r_lines:
-        y += 38
-        parts.append(f'<text x="32" y="{y}" class="PD w500" font-size="26" fill="{t["sub"]}">{E(ln)}</text>')
-    H = y + 34
-    body = f'''<rect width="640" height="{H}" rx="14" fill="{t['bg']}" fill-opacity="{t['op']}"/>
-<text x="30" y="70" class="PD w800" font-size="46" fill="{t['acc']}">{num}</text>
-<text x="104" y="70" class="PD w700" font-size="46" fill="{t['text']}" letter-spacing="-.5">{E(title)}</text>
-<text x="32" y="126" class="PD w500" font-size="29" fill="{t['sub']}">{E(meta)}</text>
-<text x="32" y="174" class="JB w400" font-size="23" fill="{t['muted']}" xml:space="preserve">{E(stack)}</text>
-<line x1="32" y1="212" x2="608" y2="212" stroke="{t['line']}" stroke-width="1.5"/>
-{"".join(parts)}'''
-    return svg(640, H, body, f"{num} {title}. {meta}. {stack}. {desc}. {role}")
+def project_title(t, title, fs=34):
+    w = int(text_w(title, fs) * 1.04 + 4)
+    body = f'<text x="1" y="{fs * .95:.0f}" class="PD w700" font-size="{fs}" fill="{t["acc"]}">{E(title)}</text>'
+    return svg(w, round(fs * 1.25), body, title)
 
 
 # =====================================================================
@@ -356,9 +305,8 @@ def main():
         write("contact", theme, contact(t))
         write("timeline", theme, timeline(t))
         write("timeline-m", theme, timeline_mobile(t))
-        for name, *fields in PROJECTS:
-            write(name, theme, band(t, *fields))
-            write(name + "-m", theme, band_mobile(t, *fields))
+        for title in PROJECTS:
+            write(f"project-{slug(title)}", theme, project_title(t, title))
         for cat, items in STACK:
             write(f"label-{slug(cat)}", theme, category_label(t, cat))
             for label, icon in items:
