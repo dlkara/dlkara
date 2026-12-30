@@ -51,14 +51,12 @@ PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
 # Tech chips: (label, simple-icons slug or None for a letter tile). Links live in README.md.
 STACK = [
     ("Backend", [("Java", "openjdk"), ("Spring Boot", "springboot"), ("Spring Security", "springsecurity"),
-                 ("Python", "python"), ("Django", "django"), ("FastAPI", "fastapi")]),
+                 ("Python", "python"), ("Django", "django"), ("FastAPI", "fastapi"),
+                 ("MySQL", "mysql"), ("PostgreSQL", "postgresql")]),
     ("DevOps", [("Docker", "docker"), ("Kubernetes", "kubernetes"), ("GitHub Actions", "githubactions"),
                 ("AWS", "amazonaws"), ("Linux", "linux")]),
-    ("Data", [("MySQL", "mysql"), ("PostgreSQL", "postgresql")]),
-    ("AI", [("OpenAI API", "openai"), ("LangGraph", None), ("FAISS", "meta")]),
     ("Security", [("Wireshark", "wireshark"), ("GDB", "gnu"), ("IDA", None), ("x64dbg", None),
                   ("The Sleuth Kit", None)]),
-    ("Frontend", [("Vue.js", "vuedotjs"), ("JavaScript", "javascript")]),
 ]
 
 # Certifications, newest first: (file key, name, acquired, link). Links live in README.md.
