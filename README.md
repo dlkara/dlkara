@@ -8,16 +8,9 @@
 
 <a href="mailto:lhj020731@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-dark.svg" /><img src="./assets/contact-light.svg" height="34" alt="Email lhj020731@gmail.com" /></picture></a>
 
-[About](#about) · [Timeline](#timeline) · [Projects](#projects) · [Security](#security) · [Tech Stack](#tech-stack) · [Certifications](#certifications) · [Education](#education--activities)
-
 ## About
 
-접근 통제는 보안을 공부할 때부터 꾸준히 관심을 둔 주제입니다.
-학부 때는 논문과 ISMS-P 모의 컨설팅에서 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정이나 CI·브랜치 보호 규칙처럼 서비스와 개발 과정 안에서 직접 구현하고 있습니다.
-
-*Backend & DevOps developer with a security background, focused on access control and CI/CD.*
-
-## Timeline
+보안을 공부할 때부터 접근 통제에 관심을 두었습니다. 학부 때는 논문과 ISMS-P 모의 컨설팅에서 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정과 CI·브랜치 보호 규칙으로 직접 구현합니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/timeline-m-dark.svg" />
@@ -37,11 +30,7 @@
   <img src="./assets/project-taki-light.svg" width="100%" alt="01 TAKI. SKALA 최종 프로젝트, 5인 팀, 비공개 저장소. Python, FastAPI, LangGraph, Docker, Kubernetes." />
 </picture>
 
-**설계 문서·소스코드 보안 취약점 진단 서비스**
-
-- DevOps/Infra와 백엔드 담당. 평가용 벤치마크의 정답 데이터와 버전 관리를 맡음
-- GitHub Actions CI, 브랜치 보호 룰셋 6개, CODEOWNERS 설정 (병합 PR 12건, 저장소 7개)
-- 인프라 구성안 작성, Docker·Kubernetes 매니페스트 초안, 자료 보관·삭제 기준 정리
+설계 문서·소스코드 보안 취약점 진단 서비스. DevOps/Infra와 백엔드 담당, GitHub Actions CI와 브랜치 보호 룰셋 설정.
 
 <a href="https://github.com/dlkara/DreamLens"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-m-dark.svg" />
@@ -51,11 +40,7 @@
   <img src="./assets/project-dreamlens-light.svg" width="100%" alt="02 DreamLens. 3인 팀, 팀장, 약 1개월. Django, MySQL, OpenAI API, FAISS." />
 </picture></a>
 
-**꿈 해석과 기록 웹 서비스**
-
-- 키워드를 조합해 꿈을 해석하는 LLM 기능과 월별 리포트(차트, 워드클라우드) 구현
-- 서비스 흐름과 스토리보드를 짜고 일정 관리와 배포 담당
-- OpenAI API 키와 DB 접속 정보를 환경변수로 분리
+꿈 해석과 기록 웹 서비스. 팀장으로 LLM 해석 기능과 월별 리포트 구현.
 
 <a href="https://github.com/dlkara/WEARUP"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-wearup-m-dark.svg" />
@@ -65,61 +50,7 @@
   <img src="./assets/project-wearup-light.svg" width="100%" alt="03 WEARUP. 3인 팀, PM, 약 5주. Spring Boot, Spring Security, MySQL, AWS." />
 </picture></a>
 
-**의류 구독·대여 서비스**
-
-- 게시글, 첨부파일, 댓글 CRUD와 관리자 매출·회원 관리 화면 구현
-- Spring Security로 익명·일반·브랜드 사용자별 접근 가능한 페이지와 메뉴 분기 구현
-- AWS EC2, RDS에 배포
-
-<details>
-<summary><b>More projects</b></summary>
-<br />
-
-<a href="https://github.com/dlkara/Guess-The-Country"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-guess-the-country-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-guess-the-country-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-guess-the-country-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/project-guess-the-country-light.svg" />
-  <img src="./assets/project-guess-the-country-light.svg" width="100%" alt="04 Guess The Country. 1인 개발, 약 1주. JavaScript, jQuery, Vercel Functions." />
-</picture></a>
-
-**위도·경도로 나라를 맞히는 지리 게임**
-
-- 무작위 좌표를 나라로 바꾸고 이미지·수도·국기 힌트를 단계별로 제공
-- 외부 API 키는 서버리스 함수 환경변수에만 두고, 응답 보안 헤더 설정
-
-<a href="https://github.com/dlkara/weather-now"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/project-weathernow-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/project-weathernow-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-weathernow-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/project-weathernow-light.svg" />
-  <img src="./assets/project-weathernow-light.svg" width="100%" alt="05 WeatherNow. 1인 개발, SKALA 과제 확장. Vue 3, Pinia, Leaflet, Vite." />
-</picture></a>
-
-**위치 기반 날씨 조회와 지도 SPA**
-
-- 현재 위치 날씨, 행정구역 검색, 즐겨찾기, 전국 지도
-- [데모 사이트](https://skala-vue-ochre.vercel.app)
-
-</details>
-
-## Security
-
-**Research**
-- 클라우드 환경에서의 국가핵심기술 보호조치 연구: 접근통제 중심으로 (CISC-S 2024, 제3저자)
-- 자율주행 AI 적대적 공격 방어 (한이음 ICT 멘토링, ACK 2022 최우수상, 팀)
-
-**Practice**
-- ISMS-P 모의 컨설팅 (2023, 8인 팀)
-- 디지털 포렌식 스터디 (2023, 4인): DFC 문제 3개 담당, picoCTF 포렌식 문제 풀이 기록
-- Linux, GDB 바이너리 분석
-
-**Awards**
-- 2023 융합보안해커톤 장려상: 큐싱 대응 아이디어 (4인 팀)
-
-**Training**
-- KISA 리버스 엔지니어링, 리버스 코드 엔지니어링, 악성 실행파일 분석
-- MITRE ATT&CK 이해와 활용, KISIA 블록체인 융합보안
+의류 구독·대여 서비스. Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현.
 
 ## Tech Stack
 
@@ -152,33 +83,42 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/label-frontend-dark.svg" /><img src="./assets/label-frontend-light.svg" height="18" alt="Frontend" /></picture><br />
 <a href="https://vuejs.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-vue-js-dark.svg" /><img src="./assets/chip-vue-js-light.svg" height="34" alt="Vue.js" /></picture></a> <a href="https://developer.mozilla.org/docs/Web/JavaScript"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-javascript-dark.svg" /><img src="./assets/chip-javascript-light.svg" height="34" alt="JavaScript" /></picture></a>
 </p>
+
 <details>
-<summary><b>Skill map</b>: 어디서 썼는지 보기</summary>
+<summary><b>Security · Certifications · Education</b></summary>
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/skillmap-m-dark.svg" />
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/skillmap-m-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/skillmap-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/skillmap-light.svg" />
-  <img src="./assets/skillmap-light.svg" width="100%" alt="Skill map (채운 점: 프로젝트에서 직접 사용, 빈 원: 실습·교육). Java·Spring Boot: WEARUP, SKALA 실습. Spring Security: WEARUP. Python: DreamLens, SKALA 실습. Django: DreamLens. MySQL: DreamLens, WEARUP. Docker: TAKI, SKALA 실습. Kubernetes: TAKI, SKALA 실습. GitHub Actions: TAKI. AWS: WEARUP. OpenAI API: DreamLens. Wireshark·Sleuth Kit: 보안 활동. GDB·IDA·x64dbg: 보안 활동." />
-</picture>
+**Research**
+- 클라우드 환경에서의 국가핵심기술 보호조치 연구: 접근통제 중심으로 (CISC-S 2024, 제3저자)
+- 자율주행 AI 적대적 공격 방어 (한이음 ICT 멘토링, ACK 2022 최우수상, 팀)
 
-</details>
+**Practice**
+- ISMS-P 모의 컨설팅 (2023, 8인 팀)
+- 디지털 포렌식 스터디 (2023, 4인): DFC 문제 3개 담당, picoCTF 포렌식 문제 풀이 기록
+- Linux, GDB 바이너리 분석
 
-## Certifications
+**Awards**
+- 2023 융합보안해커톤 장려상: 큐싱 대응 아이디어 (4인 팀)
+
+**Training**
+- KISA 리버스 엔지니어링, 리버스 코드 엔지니어링, 악성 실행파일 분석
+- MITRE ATT&CK 이해와 활용, KISIA 블록체인 융합보안
+
+**Certifications**
 
 <p>
 <a href="https://www.ihd.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-linux-master-dark.svg" /><img src="./assets/cert-linux-master-light.svg" height="34" alt="리눅스마스터 2급 (2026.07)" /></picture></a> <a href="https://www.dataq.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-sqld-dark.svg" /><img src="./assets/cert-sqld-light.svg" height="34" alt="SQLD (2025.06)" /></picture></a> <a href="https://www.q-net.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-engineer-ip-dark.svg" /><img src="./assets/cert-engineer-ip-light.svg" height="34" alt="정보처리기사 (2024.06)" /></picture></a> <a href="https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-sc-900-dark.svg" /><img src="./assets/cert-sc-900-light.svg" height="34" alt="Microsoft SC-900 (2023.10)" /></picture></a>
 </p>
 
-## Education & Activities
+**Education & Activities**
 
 - 성신여자대학교 융합보안공학과 졸업 (2025.08, 학점 3.99/4.5)
 - SKALA 4기 (2026): Spring Boot·Spring AI, Kubernetes·GitOps, Agentic RAG·MCP를 실습하고 최종 프로젝트 TAKI 진행
 - 코리아IT아카데미 AI 활용 소프트웨어 개발 및 응용과정 (2025.02 ~ 2025.08, 940시간)
 - 융합보안공학과 전공 동아리 운영진, 2022년 공동회장 (2021.03 ~ 2023.01)
 - SW 교육 봉사: 코드클럽, 온드림스쿨 다빈치교실
+
+</details>
 
 ---
 

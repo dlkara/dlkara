@@ -1,6 +1,6 @@
 # 프로필 이미지 생성 도구
 
-프로필 README의 배너, 타임라인, 프로젝트 띠, 기술 칩, 자격증 칩, Skill map, 연락 버튼은 모두
+프로필 README의 배너, 타임라인, 프로젝트 띠, 기술 칩, 자격증 칩, 연락 버튼은 모두
 `gen_assets.py`가 만든 SVG입니다. 문구나 연도를 바꿀 때는 SVG를 직접 고치지 말고
 이 스크립트의 내용을 고친 뒤 다시 생성하세요.
 
@@ -34,12 +34,10 @@ python tools/gen_assets.py
 |:--|:--|:--|
 | 배너 문장 | `HERO`의 `line`, `sub` (모바일용 `line_m`, `sub_m`도 같이) | 배너 `alt` 문구 |
 | 타임라인 | `TIMELINE` (연도 추가 시 한 줄에 그대로 늘어남) | 타임라인 `alt` 문구 |
-| 프로젝트 팀 정보·스택 | `PROJECTS` | 프로젝트 `alt`, 한 줄 설명, bullet |
+| 프로젝트 팀 정보·스택 | `PROJECTS` | 프로젝트 `alt`, 한 줄 설명 |
 | 새 프로젝트 추가 | `PROJECTS`에 한 줄 추가 | `<picture>` 블록 복사 후 파일 이름만 변경 |
-| More projects | `PROJECTS_MORE` | 접힌 블록 안의 `<picture>`와 설명 |
 | 기술 추가·삭제 | `STACK` (아이콘은 [simple-icons](https://simpleicons.org) 슬러그, 없으면 `None`) | Tech Stack의 칩 `<a>` 블록과 링크 |
 | 자격증 | `CERTS` | Certifications 줄의 칩 `<a>` 블록 |
-| Skill map | `MATRIX_ROWS`, `MATRIX_COLS` | Skill map `alt` 문구 |
 | 이메일 | `EMAIL` | 연락 버튼 링크와 맺음말 |
 | 색 | `THEMES` (라이트·다크 각각) | 없음 |
 

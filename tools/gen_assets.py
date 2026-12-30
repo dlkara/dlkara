@@ -51,12 +51,6 @@ PROJECTS = [
     ("project-wearup", "03", "WEARUP", "3인 팀 · PM · 약 5주", "Spring Boot  Spring Security  MySQL  AWS"),
 ]
 
-# Smaller bands inside "More projects". Same fields as PROJECTS.
-PROJECTS_MORE = [
-    ("project-guess-the-country", "04", "Guess The Country", "1인 개발 · 약 1주", "JavaScript  jQuery  Vercel Functions"),
-    ("project-weathernow", "05", "WeatherNow", "1인 개발 · SKALA 과제 확장", "Vue 3  Pinia  Leaflet  Vite"),
-]
-
 # Tech chips: (label, simple-icons slug or None for a letter tile). Links live in README.md.
 STACK = [
     ("Backend", [("Java", "openjdk"), ("Spring Boot", "springboot"), ("Spring Security", "springsecurity"),
@@ -76,24 +70,6 @@ CERTS = [
     ("sqld", "SQLD", "2025.06", "https://www.dataq.or.kr"),
     ("engineer-ip", "정보처리기사", "2024.06", "https://www.q-net.or.kr"),
     ("sc-900", "Microsoft SC-900", "2023.10", "https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/"),
-]
-
-# Skill map: filled dot for project columns, ring for practice/training columns.
-MATRIX_COLS = ["TAKI", "DreamLens", "WEARUP", "SKALA 실습", "보안 활동"]
-PROJECT_COLS = {"TAKI", "DreamLens", "WEARUP"}
-MATRIX_ROWS = [
-    ("Java · Spring Boot", {"WEARUP", "SKALA 실습"}),
-    ("Spring Security", {"WEARUP"}),
-    ("Python", {"DreamLens", "SKALA 실습"}),
-    ("Django", {"DreamLens"}),
-    ("MySQL", {"DreamLens", "WEARUP"}),
-    ("Docker", {"TAKI", "SKALA 실습"}),
-    ("Kubernetes", {"TAKI", "SKALA 실습"}),
-    ("GitHub Actions", {"TAKI"}),
-    ("AWS", {"WEARUP"}),
-    ("OpenAI API", {"DreamLens"}),
-    ("Wireshark · Sleuth Kit", {"보안 활동"}),
-    ("GDB · IDA · x64dbg", {"보안 활동"}),
 ]
 
 # Colours follow GitHub's light and dark themes; backgrounds are translucent tints.
@@ -286,24 +262,6 @@ def band_mobile(t, num, title, meta, stack):  # phone: narrow and taller
     return svg(640, 206, body, f"{num} {title}. {meta}. {stack}")
 
 
-def band_mini(t, num, title, meta, stack):  # desktop, for "More projects"
-    body = f'''<rect width="1280" height="112" rx="14" fill="{t['bg']}" fill-opacity="{t['op']}"/>
-<text x="48" y="74" class="PD w800" font-size="44" fill="{t['acc']}">{num}</text>
-<text x="140" y="54" class="PD w700" font-size="34" fill="{t['text']}" letter-spacing="-.3">{E(title)}</text>
-<text x="142" y="88" class="JB w400" font-size="19" fill="{t['muted']}" xml:space="preserve">{E(stack)}</text>
-<text x="1232" y="52" text-anchor="end" class="PD w500" font-size="21" fill="{t['sub']}">{E(meta)}</text>'''
-    return svg(1280, 112, body, f"{num} {title}. {meta}. {stack}")
-
-
-def band_mini_mobile(t, num, title, meta, stack):  # phone, for "More projects"
-    body = f'''<rect width="640" height="178" rx="14" fill="{t['bg']}" fill-opacity="{t['op']}"/>
-<text x="30" y="62" class="PD w800" font-size="38" fill="{t['acc']}">{num}</text>
-<text x="94" y="62" class="PD w700" font-size="38" fill="{t['text']}" letter-spacing="-.3">{E(title)}</text>
-<text x="32" y="112" class="PD w500" font-size="26" fill="{t['sub']}">{E(meta)}</text>
-<text x="32" y="152" class="JB w400" font-size="21" fill="{t['muted']}" xml:space="preserve">{E(stack)}</text>'''
-    return svg(640, 178, body, f"{num} {title}. {meta}. {stack}")
-
-
 # =====================================================================
 # Tech stack chips and category labels (one image each so README can link them)
 # =====================================================================
@@ -355,54 +313,6 @@ def cert_chip(t, name, date, fs=22, h=46):
 
 
 # =====================================================================
-# Skill map
-# =====================================================================
-def _matrix(t, W, pad, label_w, fs, row_h, head_fs, head_h, rotate, dot_r):
-    colw = (W - 2 * pad - label_w) / len(MATRIX_COLS)
-    top = pad + head_h
-    legend_y = top + row_h * len(MATRIX_ROWS) + fs * 1.9
-    H = legend_y + fs * .9 + pad * .6
-    parts = [f'<rect width="{W}" height="{H:.0f}" rx="16" fill="{t["bg"]}" fill-opacity="{t["op"]}"/>']
-    for c, name in enumerate(MATRIX_COLS):
-        cx = pad + label_w + colw * c + colw / 2
-        if rotate:
-            parts.append(f'<text transform="translate({cx + 4:.1f},{top - 14:.1f}) rotate(-40)" class="PD w600" font-size="{head_fs}" fill="{t["sub"]}">{E(name)}</text>')
-        else:
-            parts.append(f'<text x="{cx:.1f}" y="{top - 22:.1f}" text-anchor="middle" class="PD w600" font-size="{head_fs}" fill="{t["sub"]}">{E(name)}</text>')
-    for r, (label, used) in enumerate(MATRIX_ROWS):
-        y = top + r * row_h
-        if r % 2 == 0:
-            parts.append(f'<rect x="{pad - 10}" y="{y:.1f}" width="{W - 2 * pad + 20}" height="{row_h}" rx="8" fill="{t["bg"]}" fill-opacity="{float(t["op"]) * 1.4:.3f}"/>')
-        parts.append(f'<text x="{pad}" y="{y + row_h / 2 + fs * .36:.1f}" class="PD w500" font-size="{fs}" fill="{t["text"]}">{E(label)}</text>')
-        for c, name in enumerate(MATRIX_COLS):
-            cx, cy = pad + label_w + colw * c + colw / 2, y + row_h / 2
-            if name in used and name in PROJECT_COLS:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{dot_r}" fill="{t["acc"]}"/>')
-            elif name in used:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{dot_r - 1.5}" fill="none" stroke="{t["acc"]}" stroke-width="3"/>')
-            else:
-                parts.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{dot_r * .32:.1f}" fill="{t["line"]}"/>')
-    lx = pad
-    t1 = "프로젝트에서 직접 사용"
-    parts.append(f'<circle cx="{lx + dot_r:.1f}" cy="{legend_y - fs * .3:.1f}" r="{dot_r}" fill="{t["acc"]}"/>')
-    parts.append(f'<text x="{lx + dot_r * 2 + 10:.1f}" y="{legend_y:.1f}" class="PD w500" font-size="{fs * .85:.1f}" fill="{t["sub"]}">{t1}</text>')
-    lx2 = lx + dot_r * 2 + 10 + text_w(t1, fs * .85) + 36
-    parts.append(f'<circle cx="{lx2 + dot_r:.1f}" cy="{legend_y - fs * .3:.1f}" r="{dot_r - 1.5}" fill="none" stroke="{t["acc"]}" stroke-width="3"/>')
-    parts.append(f'<text x="{lx2 + dot_r * 2 + 10:.1f}" y="{legend_y:.1f}" class="PD w500" font-size="{fs * .85:.1f}" fill="{t["sub"]}">실습·교육</text>')
-    label = "Skill map (filled: project, ring: practice/training): " + \
-        "; ".join(f"{l}: " + ", ".join(c for c in MATRIX_COLS if c in u) for l, u in MATRIX_ROWS)
-    return svg(W, round(H), "".join(parts), label)
-
-
-def skillmap(t):
-    return _matrix(t, W=1280, pad=40, label_w=380, fs=24, row_h=50, head_fs=22, head_h=52, rotate=False, dot_r=10)
-
-
-def skillmap_mobile(t):
-    return _matrix(t, W=720, pad=26, label_w=300, fs=26, row_h=56, head_fs=22, head_h=118, rotate=True, dot_r=11)
-
-
-# =====================================================================
 def main():
     for theme, t in THEMES.items():
         write("hero", theme, hero(t))
@@ -413,17 +323,12 @@ def main():
         for name, num, title, meta, stack in PROJECTS:
             write(name, theme, band(t, num, title, meta, stack))
             write(name + "-m", theme, band_mobile(t, num, title, meta, stack))
-        for name, num, title, meta, stack in PROJECTS_MORE:
-            write(name, theme, band_mini(t, num, title, meta, stack))
-            write(name + "-m", theme, band_mini_mobile(t, num, title, meta, stack))
         for cat, items in STACK:
             write(f"label-{slug(cat)}", theme, category_label(t, cat))
             for label, icon in items:
                 write(f"chip-{slug(label)}", theme, chip(t, label, icon))
         for key, name, date, _ in CERTS:
             write(f"cert-{key}", theme, cert_chip(t, name, date))
-        write("skillmap", theme, skillmap(t))
-        write("skillmap-m", theme, skillmap_mobile(t))
     print(f"wrote SVGs to {os.path.normpath(OUT)}")
 
 
