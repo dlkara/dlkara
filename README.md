@@ -85,7 +85,7 @@
 </p>
 
 <details>
-<summary><b>Security · Certifications · Education</b></summary>
+<summary><b>Experience · Certifications · Education</b></summary>
 <br />
 
 **Research**
