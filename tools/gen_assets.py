@@ -37,7 +37,7 @@ EMAIL = "lhj020731@gmail.com"
 TIMELINE = [
     ("2021", ["동아리 운영진", "SW 교육 봉사"]),
     ("2022", ["동아리 공동회장", "ACK 최우수상"]),
-    ("2023", ["ISMS-P 컨설팅", "해커톤 장려상"]),
+    ("2023", ["ISMS-P 모의 컨설팅", "해커톤 장려상"]),
     ("2024", ["CISC-S 논문", "정보처리기사"]),
     ("2025", ["학부 졸업", "WEARUP", "DreamLens"]),
     ("2026", ["SKALA 4기", "TAKI"]),
@@ -46,14 +46,6 @@ TIMELINE = [
 # Project names, drawn in the accent colour (README text cannot be coloured).
 # The description, team info and stack live in README.md.
 PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
-
-# Certifications, newest first: (file key, name, acquired, link). Links live in README.md.
-CERTS = [
-    ("linux-master", "리눅스마스터 2급", "2026.07", "https://www.ihd.or.kr"),
-    ("sqld", "SQLD", "2025.06", "https://www.dataq.or.kr"),
-    ("engineer-ip", "정보처리기사", "2024.06", "https://www.q-net.or.kr"),
-    ("sc-900", "Microsoft SC-900", "2023.10", "https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/"),
-]
 
 # Colours follow GitHub's light and dark themes; backgrounds are translucent tints.
 THEMES = {
@@ -205,12 +197,12 @@ def _timeline(t, W, pad, cols, top, row_h, year_fs, item_fs, item_gap, dot_r):
 
 
 def timeline(t):  # desktop: one row
-    return _timeline(t, W=1280, pad=56, cols=len(TIMELINE), top=34, row_h=222,
-                     year_fs=30, item_fs=24, item_gap=36, dot_r=6)
+    return _timeline(t, W=1280, pad=44, cols=len(TIMELINE), top=34, row_h=216,
+                     year_fs=30, item_fs=22, item_gap=34, dot_r=6)
 
 
-def timeline_mobile(t):  # phone: rows of three
-    return _timeline(t, W=720, pad=28, cols=3, top=26, row_h=256,
+def timeline_mobile(t):  # phone: rows of two
+    return _timeline(t, W=720, pad=28, cols=2, top=26, row_h=232,
                      year_fs=34, item_fs=29, item_gap=42, dot_r=7)
 
 
@@ -224,28 +216,6 @@ def project_title(t, title, fs=34):
 
 
 # =====================================================================
-# Certification chips (one image each so README can link them)
-# =====================================================================
-def cert_chip(t, name, date, fs=22, h=46):
-    """Badge icon, certificate name, acquired date."""
-    ic = fs * 1.05
-    pad = fs * .62
-    gap = fs * .45
-    nw, dw = text_w(name, fs), text_w(date, fs * .86)
-    w = pad + ic + gap + nw + fs * .55 + dw + pad
-    x, y = 2, 2
-    ix, iy = x + pad, y + (h - ic) / 2
-    cx, cy, r = ix + ic / 2, iy + ic * .4, ic * .3
-    body = (f'<rect x="{x}" y="{y}" width="{w:.1f}" height="{h}" rx="{h / 2:.1f}" fill="{t["bg"]}" fill-opacity="{float(t["op"]) * 1.6:.3f}" stroke="{t["line"]}" stroke-width="1.5"/>'
-            f'<path d="M{cx - r * .75:.1f} {cy + r * .6:.1f} L{cx - r * .95:.1f} {iy + ic:.1f} L{cx:.1f} {iy + ic * .86:.1f} L{cx + r * .95:.1f} {iy + ic:.1f} L{cx + r * .75:.1f} {cy + r * .6:.1f}" fill="{t["acc"]}"/>'
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{t["acc"]}"/>'
-            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * .45:.1f}" fill="none" stroke="{t["on_acc"]}" stroke-width="1.6"/>'
-            f'<text x="{ix + ic + gap:.1f}" y="{y + h / 2 + fs * .36:.1f}" class="PD w600" font-size="{fs}" fill="{t["text"]}">{E(name)}</text>'
-            f'<text x="{ix + ic + gap + nw + fs * .55:.1f}" y="{y + h / 2 + fs * .32:.1f}" class="PD w500" font-size="{fs * .86:.1f}" fill="{t["muted"]}">{E(date)}</text>')
-    return svg(int(w + 4), h + 4, body, f"{name} ({date})")
-
-
-# =====================================================================
 def main():
     for theme, t in THEMES.items():
         write("hero", theme, hero(t))
@@ -255,8 +225,6 @@ def main():
         write("timeline-m", theme, timeline_mobile(t))
         for title in PROJECTS:
             write(f"project-{slug(title)}", theme, project_title(t, title))
-        for key, name, date, _ in CERTS:
-            write(f"cert-{key}", theme, cert_chip(t, name, date))
     print(f"wrote SVGs to {os.path.normpath(OUT)}")
 
 

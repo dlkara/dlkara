@@ -1,3 +1,4 @@
+<p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/hero-m-dark.svg" />
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/hero-m-light.svg" />
@@ -5,6 +6,7 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
   <img src="./assets/hero-light.svg" width="100%" alt="이현정 Hyunjung Lee. 누가 무엇에 접근할 수 있는지부터 설계합니다. 권한 설계부터 CI까지, 안전하게 굴러가는 서비스를 만듭니다." />
 </picture>
+</p>
 
 학부 때는 논문과 ISMS-P 모의 컨설팅에서 접근 통제를 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정과 CI, 브랜치 보호 규칙으로 직접 구현합니다.
 
@@ -43,35 +45,40 @@ Spring Security로 사용자 유형에 따라 볼 수 있는 페이지와 메뉴
 <summary><h2>Experience &amp; Education</h2></summary>
 <br />
 
+**Education & Activities**
+
+- 성신여자대학교 융합보안공학과 졸업 (2025.08, 학점 3.99/4.5)
+- SKALA 4기 (2026): Spring Boot와 Spring AI, Kubernetes와 GitOps, Agentic RAG와 MCP를 실습하고 최종 프로젝트 TAKI 진행
+- 코리아IT아카데미 AI 활용 소프트웨어 개발 및 응용과정 (2025.02 ~ 2025.08, 940시간)
+- 융합보안공학과 전공 동아리 운영진, 2022년 공동회장 (2021.03 ~ 2023.01)
+- SW 교육 봉사: 코드클럽, 온드림스쿨 다빈치교실
+
+**Certifications**
+
+- 리눅스마스터 2급 (2026.07)
+- SQLD (2025.06)
+- 정보처리기사 (2024.06)
+- Microsoft SC-900 (2023.10)
+
 **Research**
+
 - 클라우드 환경에서의 국가핵심기술 보호조치 연구: 접근통제 중심으로 (CISC-S 2024, 제3저자)
 - 자율주행 AI 적대적 공격 방어 (한이음 ICT 멘토링, ACK 2022 최우수상, 팀)
 
 **Practice**
+
 - ISMS-P 모의 컨설팅 (2023, 8인 팀)
 - 디지털 포렌식 스터디 (2023, 4인): DFC 문제 3개 담당, picoCTF 포렌식 문제 풀이 기록
 - Linux, GDB 바이너리 분석
 
 **Awards**
+
 - 2023 융합보안해커톤 장려상: 큐싱 대응 아이디어 (4인 팀)
 
 **Training**
+
 - KISA 리버스 엔지니어링, 리버스 코드 엔지니어링, 악성 실행파일 분석
 - MITRE ATT&CK 이해와 활용, KISIA 블록체인 융합보안
-
-**Certifications**
-
-<p>
-<a href="https://www.ihd.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-linux-master-dark.svg" /><img src="./assets/cert-linux-master-light.svg" height="34" alt="리눅스마스터 2급 (2026.07)" /></picture></a> <a href="https://www.dataq.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-sqld-dark.svg" /><img src="./assets/cert-sqld-light.svg" height="34" alt="SQLD (2025.06)" /></picture></a> <a href="https://www.q-net.or.kr"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-engineer-ip-dark.svg" /><img src="./assets/cert-engineer-ip-light.svg" height="34" alt="정보처리기사 (2024.06)" /></picture></a> <a href="https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cert-sc-900-dark.svg" /><img src="./assets/cert-sc-900-light.svg" height="34" alt="Microsoft SC-900 (2023.10)" /></picture></a>
-</p>
-
-**Education & Activities**
-
-- 성신여자대학교 융합보안공학과 졸업 (2025.08, 학점 3.99/4.5)
-- SKALA 4기 (2026): Spring Boot·Spring AI, Kubernetes·GitOps, Agentic RAG·MCP를 실습하고 최종 프로젝트 TAKI 진행
-- 코리아IT아카데미 AI 활용 소프트웨어 개발 및 응용과정 (2025.02 ~ 2025.08, 940시간)
-- 융합보안공학과 전공 동아리 운영진, 2022년 공동회장 (2021.03 ~ 2023.01)
-- SW 교육 봉사: 코드클럽, 온드림스쿨 다빈치교실
 
 </details>
 
