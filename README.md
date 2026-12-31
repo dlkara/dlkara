@@ -40,9 +40,19 @@ DevOps/Infra와 백엔드를 맡아 GitHub Actions CI와 브랜치 보호 룰셋
 꿈을 해석하고 기록하는 웹 서비스 (3인 팀, 팀장, 약 1개월)  
 LLM 꿈 해석 기능과 월별 리포트를 구현
 
+<p>
+<img src="./assets/screens/dreamlens-interpret.jpg" width="49%" alt="DreamLens 꿈 해석 화면: 꿈 내용을 입력하면 꿈 종류와 해석을 보여 줌" />
+<img src="./assets/screens/dreamlens-report.jpg" width="49%" alt="DreamLens 월별 리포트 화면: 꿈 종류별 분포 차트" />
+</p>
+
 <a href="https://github.com/dlkara/WEARUP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-wearup-dark.svg" /><img src="./assets/project-wearup-light.svg" height="26" alt="WEARUP" /></picture></a>  
 의류 구독과 대여 서비스 (3인 팀, PM, 약 5주)  
 Spring Security로 사용자 유형에 따라 볼 수 있는 페이지와 메뉴를 나눔
+
+<p>
+<img src="./assets/screens/wearup-suspend.jpg" width="100%" alt="WEARUP 화면: 왼쪽은 정지된 회원이 보는 상품 화면(대여 불가), 오른쪽은 관리자의 정지 계정 관리 화면" />
+<br /><sub>왼쪽은 정지된 회원이 보는 상품 화면, 오른쪽은 관리자의 정지 계정 관리 화면</sub>
+</p>
 
 ## Tech Stack
 
