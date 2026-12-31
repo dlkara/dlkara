@@ -47,6 +47,14 @@ TIMELINE = [
 # The description, team info and stack live in README.md.
 PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
 
+# TAKI: how a change reached main. (title, note); the last step is highlighted.
+TAKI_FLOW = [
+    ("Pull Request", "기능 브랜치에서 작성"),
+    ("GitHub Actions CI", "자동 검사"),
+    ("CODEOWNERS", "담당자 리뷰"),
+    ("main 병합", "브랜치 보호 룰셋 6개"),
+]
+
 # Colours follow GitHub's light and dark themes; backgrounds are translucent tints.
 THEMES = {
     "light": dict(bg="#1f2328", op=".04", line="#d1d9e0", text="#1f2328", sub="#59636e", muted="#8c959f",
@@ -216,6 +224,51 @@ def project_title(t, title, fs=34):
 
 
 # =====================================================================
+# TAKI flow
+# =====================================================================
+def _flow_box(t, x, y, w, h, title, note, last, title_fs, note_fs):
+    for s, fs in ((title, title_fs), (note, note_fs)):
+        if text_w(s, fs) > w - 40:
+            raise ValueError(f"flow text too wide: {s!r}")
+    stroke = t["acc"] if last else t["line"]
+    return (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="12" fill="{t["bg"]}" fill-opacity="{t["op"]}" stroke="{stroke}" stroke-width="2"/>'
+            f'<text x="{x + w / 2:.1f}" y="{y + h * .44:.1f}" text-anchor="middle" class="PD w700" font-size="{title_fs}" fill="{t["acc"] if last else t["text"]}">{E(title)}</text>'
+            f'<text x="{x + w / 2:.1f}" y="{y + h * .44 + note_fs * 1.5:.1f}" text-anchor="middle" class="PD w500" font-size="{note_fs}" fill="{t["sub"]}">{E(note)}</text>')
+
+
+def _flow_label():
+    return "TAKI 작업 흐름: " + " → ".join(f"{a} ({b})" for a, b in TAKI_FLOW)
+
+
+def taki_flow(t):  # desktop: left to right
+    W, H, gap, n = 1280, 132, 56, len(TAKI_FLOW)
+    bw = (W - 4 - gap * (n - 1)) / n
+    parts = []
+    for i, (title, note) in enumerate(TAKI_FLOW):
+        x = 2 + i * (bw + gap)
+        parts.append(_flow_box(t, x, 2, bw, H - 4, title, note, i == n - 1, 26, 20))
+        if i < n - 1:
+            ax, ay = x + bw + 12, H / 2
+            parts.append(f'<path d="M{ax:.1f} {ay:.1f} H{ax + gap - 26:.1f}" stroke="{t["muted"]}" stroke-width="2.5"/>'
+                         f'<path d="M{ax + gap - 34:.1f} {ay - 7:.1f} L{ax + gap - 24:.1f} {ay:.1f} L{ax + gap - 34:.1f} {ay + 7:.1f}" fill="none" stroke="{t["muted"]}" stroke-width="2.5" stroke-linejoin="round"/>')
+    return svg(W, H, "".join(parts), _flow_label())
+
+
+def taki_flow_mobile(t):  # phone: top to bottom
+    W, bh, gap, n = 640, 96, 36, len(TAKI_FLOW)
+    parts = []
+    for i, (title, note) in enumerate(TAKI_FLOW):
+        y = 2 + i * (bh + gap)
+        parts.append(_flow_box(t, 2, y, W - 4, bh, title, note, i == n - 1, 29, 23))
+        if i < n - 1:
+            ax, ay = W / 2, y + bh + 8
+            parts.append(f'<path d="M{ax} {ay:.1f} V{ay + gap - 18:.1f}" stroke="{t["muted"]}" stroke-width="3"/>'
+                         f'<path d="M{ax - 8} {ay + gap - 26:.1f} L{ax} {ay + gap - 16:.1f} L{ax + 8} {ay + gap - 26:.1f}" fill="none" stroke="{t["muted"]}" stroke-width="3" stroke-linejoin="round"/>')
+    H = 4 + n * bh + (n - 1) * gap
+    return svg(W, H, "".join(parts), _flow_label())
+
+
+# =====================================================================
 def main():
     for theme, t in THEMES.items():
         write("hero", theme, hero(t))
@@ -225,6 +278,8 @@ def main():
         write("timeline-m", theme, timeline_mobile(t))
         for title in PROJECTS:
             write(f"project-{slug(title)}", theme, project_title(t, title))
+        write("taki-flow", theme, taki_flow(t))
+        write("taki-flow-m", theme, taki_flow_mobile(t))
     print(f"wrote SVGs to {os.path.normpath(OUT)}")
 
 

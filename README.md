@@ -26,6 +26,16 @@
 설계 문서와 소스코드의 보안 취약점을 진단하는 서비스 (SKALA 최종 프로젝트, 5인 팀, 비공개)  
 DevOps/Infra와 백엔드를 맡아 GitHub Actions CI와 브랜치 보호 룰셋을 설정
 
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/taki-flow-m-dark.svg" />
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/taki-flow-m-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/taki-flow-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/taki-flow-light.svg" />
+  <img src="./assets/taki-flow-light.svg" width="100%" alt="TAKI 작업 흐름: Pull Request (기능 브랜치에서 작성) → GitHub Actions CI (자동 검사) → CODEOWNERS (담당자 리뷰) → main 병합 (브랜치 보호 룰셋 6개)" />
+</picture>
+</p>
+
 <a href="https://github.com/dlkara/DreamLens"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-dark.svg" /><img src="./assets/project-dreamlens-light.svg" height="26" alt="DreamLens" /></picture></a>  
 꿈을 해석하고 기록하는 웹 서비스 (3인 팀, 팀장, 약 1개월)  
 LLM 꿈 해석 기능과 월별 리포트를 구현
