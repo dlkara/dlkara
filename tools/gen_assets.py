@@ -32,21 +32,6 @@ HERO = dict(
     sub_m=["권한 설계부터 CI까지,", "안전하게 굴러가는 서비스를 만듭니다."],
 )
 
-EMAIL = "lhj020731@gmail.com"
-
-TIMELINE = [
-    ("2021", ["동아리 운영진", "SW 교육 봉사"]),
-    ("2022", ["동아리 공동회장", "ACK 최우수상"]),
-    ("2023", ["ISMS-P 모의 컨설팅", "해커톤 장려상"]),
-    ("2024", ["CISC-S 논문", "정보처리기사"]),
-    ("2025", ["학부 졸업", "WEARUP", "DreamLens"]),
-    ("2026", ["SKALA 4기", "TAKI"]),
-]
-
-# Project names, drawn in the accent colour (README text cannot be coloured).
-# The description, team info and stack live in README.md.
-PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
-
 # TAKI: how a change reached main. (title, note); the last step is highlighted.
 TAKI_FLOW = [
     ("Pull Request", "기능 브랜치에서 작성"),
@@ -162,68 +147,6 @@ def hero_mobile(t):
 
 
 # =====================================================================
-# Contact button
-# =====================================================================
-def contact(t, fs=22, h=46):
-    ic = fs * 1.05
-    pad = fs * .75
-    w = pad + ic + fs * .5 + text_w(EMAIL, fs) + pad
-    ix, iy = pad, (h - ic * .74) / 2
-    env_w, env_h = ic, ic * .74
-    body = (f'<rect x="1" y="1" width="{w:.1f}" height="{h}" rx="{h / 2:.1f}" fill="{t["acc"]}"/>'
-            f'<rect x="{ix + 1:.1f}" y="{iy + 1:.1f}" width="{env_w:.1f}" height="{env_h:.1f}" rx="2.5" fill="none" stroke="{t["on_acc"]}" stroke-width="2"/>'
-            f'<path d="M{ix + 2:.1f} {iy + 3:.1f} L{ix + 1 + env_w / 2:.1f} {iy + 1 + env_h * .6:.1f} L{ix + env_w:.1f} {iy + 3:.1f}" fill="none" stroke="{t["on_acc"]}" stroke-width="2" stroke-linejoin="round"/>'
-            f'<text x="{ix + ic + fs * .5 + 1:.1f}" y="{1 + h / 2 + fs * .36:.1f}" class="PD w600" font-size="{fs}" fill="{t["on_acc"]}">{E(EMAIL)}</text>')
-    return svg(int(w + 2), h + 2, body, f"Email {EMAIL}")
-
-
-# =====================================================================
-# Timeline
-# =====================================================================
-def _timeline(t, W, pad, cols, top, row_h, year_fs, item_fs, item_gap, dot_r):
-    colw = (W - 2 * pad) / cols
-    rows = [TIMELINE[i:i + cols] for i in range(0, len(TIMELINE), cols)]
-    H = top + row_h * len(rows)
-    parts = [f'<rect width="{W}" height="{H}" rx="16" fill="{t["bg"]}" fill-opacity="{t["op"]}"/>']
-    for r, row in enumerate(rows):
-        y0 = top + r * row_h
-        ly = y0 + year_fs * 1.8
-        parts.append(f'<line x1="{pad}" y1="{ly:.0f}" x2="{W - pad}" y2="{ly:.0f}" stroke="{t["line"]}" stroke-width="3"/>')
-        for c, (year, items) in enumerate(row):
-            x = pad + colw * c + 10
-            last = (r, c) == (len(rows) - 1, len(row) - 1)
-            parts.append(f'<text x="{x - 2:.0f}" y="{y0 + year_fs * 1.05:.0f}" class="PD w800" font-size="{year_fs}" fill="{t["acc"] if last else t["text"]}">{year}</text>')
-            if last:
-                parts.append(f'<circle cx="{x + 7:.0f}" cy="{ly:.0f}" r="{dot_r * 1.8:.0f}" fill="{t["acc"]}" fill-opacity=".25"/>')
-            parts.append(f'<circle cx="{x + 7:.0f}" cy="{ly:.0f}" r="{dot_r}" fill="{t["acc"] if last else t["muted"]}"/>')
-            for j, item in enumerate(items):
-                if text_w(item, item_fs) > colw - 16:
-                    raise ValueError(f"timeline item too wide: {item!r}")
-                parts.append(f'<text x="{x:.0f}" y="{ly + item_fs * 2.1 + j * item_gap:.0f}" class="PD w500" font-size="{item_fs}" fill="{t["sub"]}">{E(item)}</text>')
-    label = "Timeline: " + "; ".join(f"{y} " + ", ".join(it) for y, it in TIMELINE)
-    return svg(W, H, "".join(parts), label)
-
-
-def timeline(t):  # desktop: one row
-    return _timeline(t, W=1280, pad=44, cols=len(TIMELINE), top=34, row_h=216,
-                     year_fs=30, item_fs=22, item_gap=34, dot_r=6)
-
-
-def timeline_mobile(t):  # phone: rows of two
-    return _timeline(t, W=720, pad=28, cols=2, top=26, row_h=232,
-                     year_fs=34, item_fs=29, item_gap=42, dot_r=7)
-
-
-# =====================================================================
-# Project names
-# =====================================================================
-def project_title(t, title, fs=34):
-    w = int(text_w(title, fs) * 1.04 + 4)
-    body = f'<text x="1" y="{fs * .95:.0f}" class="PD w700" font-size="{fs}" fill="{t["acc"]}">{E(title)}</text>'
-    return svg(w, round(fs * 1.25), body, title)
-
-
-# =====================================================================
 # TAKI flow
 # =====================================================================
 def _flow_box(t, x, y, w, h, title, note, last, title_fs, note_fs):
@@ -273,11 +196,6 @@ def main():
     for theme, t in THEMES.items():
         write("hero", theme, hero(t))
         write("hero-m", theme, hero_mobile(t))
-        write("contact", theme, contact(t))
-        write("timeline", theme, timeline(t))
-        write("timeline-m", theme, timeline_mobile(t))
-        for title in PROJECTS:
-            write(f"project-{slug(title)}", theme, project_title(t, title))
         write("taki-flow", theme, taki_flow(t))
         write("taki-flow-m", theme, taki_flow_mobile(t))
     print(f"wrote SVGs to {os.path.normpath(OUT)}")
