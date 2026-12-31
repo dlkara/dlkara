@@ -1,0 +1,40 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-light.svg",
+    "backgroundColor": "transparent",
+    "foregroundColor": "#1f2328",
+    "strongColor": "#1a7f37",
+    "weakColor": "#8c959f",
+    "radarColor": "#2da44e",
+    "growingAnimation": false,
+    "contribColors": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
+    "l10n": {
+      "commit": "커밋",
+      "repo": "저장소",
+      "review": "리뷰",
+      "pullreq": "PR",
+      "issue": "이슈",
+      "contrib": "contributions"
+    }
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-dark.svg",
+    "backgroundColor": "transparent",
+    "foregroundColor": "#f0f6fc",
+    "strongColor": "#3fb950",
+    "weakColor": "#7d8590",
+    "radarColor": "#2ea043",
+    "growingAnimation": false,
+    "contribColors": ["#2d333b", "#0e4429", "#006d32", "#26a641", "#39d353"],
+    "l10n": {
+      "commit": "커밋",
+      "repo": "저장소",
+      "review": "리뷰",
+      "pullreq": "PR",
+      "issue": "이슈",
+      "contrib": "contributions"
+    }
+  }
+]
