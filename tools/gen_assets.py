@@ -37,26 +37,15 @@ EMAIL = "lhj020731@gmail.com"
 TIMELINE = [
     ("2021", ["동아리 운영진", "SW 교육 봉사"]),
     ("2022", ["동아리 공동회장", "ACK 최우수상"]),
-    ("2023", ["ISMS-P 컨설팅", "포렌식 스터디", "해커톤 장려상", "KISA 리버싱"]),
-    ("2024", ["CISC-S 논문", "KISA 중급 훈련", "정보처리기사"]),
-    ("2025", ["학부 졸업", "WEARUP", "DreamLens", "SQLD"]),
-    ("2026", ["SKALA 4기", "TAKI", "리눅스마스터"]),
+    ("2023", ["ISMS-P 컨설팅", "해커톤 장려상"]),
+    ("2024", ["CISC-S 논문", "정보처리기사"]),
+    ("2025", ["학부 졸업", "WEARUP", "DreamLens"]),
+    ("2026", ["SKALA 4기", "TAKI"]),
 ]
 
 # Project names, drawn in the accent colour (README text cannot be coloured).
 # The description, team info and stack live in README.md.
 PROJECTS = ["TAKI", "DreamLens", "WEARUP"]
-
-# Tech chips: (label, simple-icons slug or None for a letter tile). Links live in README.md.
-STACK = [
-    ("Backend", [("Java", "openjdk"), ("Spring Boot", "springboot"), ("Spring Security", "springsecurity"),
-                 ("Python", "python"), ("Django", "django"), ("FastAPI", "fastapi"),
-                 ("MySQL", "mysql"), ("PostgreSQL", "postgresql")]),
-    ("DevOps", [("Docker", "docker"), ("Kubernetes", "kubernetes"), ("GitHub Actions", "githubactions"),
-                ("AWS", "amazonaws"), ("Linux", "linux")]),
-    ("Security", [("Wireshark", "wireshark"), ("GDB", "gnu"), ("IDA", None), ("x64dbg", None),
-                  ("The Sleuth Kit", None)]),
-]
 
 # Certifications, newest first: (file key, name, acquired, link). Links live in README.md.
 CERTS = [
@@ -135,15 +124,6 @@ def text_w(s, size):
     return sum(_HMTX[_CMAP[ord(c)]][0] if ord(c) in _CMAP else _UPM * .5 for c in s) * size / _UPM
 
 
-def icon_path(slug):
-    if not slug:
-        return None
-    p = os.path.join(NM, "simple-icons/icons", f"{slug}.svg")
-    if not os.path.exists(p):
-        return None
-    return re.search(r' d="([^"]+)"', open(p, encoding="utf-8").read()).group(1)
-
-
 def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
@@ -217,19 +197,21 @@ def _timeline(t, W, pad, cols, top, row_h, year_fs, item_fs, item_gap, dot_r):
                 parts.append(f'<circle cx="{x + 7:.0f}" cy="{ly:.0f}" r="{dot_r * 1.8:.0f}" fill="{t["acc"]}" fill-opacity=".25"/>')
             parts.append(f'<circle cx="{x + 7:.0f}" cy="{ly:.0f}" r="{dot_r}" fill="{t["acc"] if last else t["muted"]}"/>')
             for j, item in enumerate(items):
+                if text_w(item, item_fs) > colw - 16:
+                    raise ValueError(f"timeline item too wide: {item!r}")
                 parts.append(f'<text x="{x:.0f}" y="{ly + item_fs * 2.1 + j * item_gap:.0f}" class="PD w500" font-size="{item_fs}" fill="{t["sub"]}">{E(item)}</text>')
     label = "Timeline: " + "; ".join(f"{y} " + ", ".join(it) for y, it in TIMELINE)
     return svg(W, H, "".join(parts), label)
 
 
 def timeline(t):  # desktop: one row
-    return _timeline(t, W=1280, pad=56, cols=len(TIMELINE), top=34, row_h=284,
-                     year_fs=40, item_fs=24, item_gap=38, dot_r=6.5)
+    return _timeline(t, W=1280, pad=56, cols=len(TIMELINE), top=34, row_h=222,
+                     year_fs=30, item_fs=24, item_gap=36, dot_r=6)
 
 
 def timeline_mobile(t):  # phone: rows of three
-    return _timeline(t, W=720, pad=28, cols=3, top=26, row_h=296,
-                     year_fs=40, item_fs=28, item_gap=40, dot_r=7)
+    return _timeline(t, W=720, pad=28, cols=3, top=26, row_h=256,
+                     year_fs=34, item_fs=29, item_gap=42, dot_r=7)
 
 
 # =====================================================================
@@ -242,36 +224,8 @@ def project_title(t, title, fs=34):
 
 
 # =====================================================================
-# Tech stack chips and category labels (one image each so README can link them)
+# Certification chips (one image each so README can link them)
 # =====================================================================
-def _chip(t, x, y, label, icon, fs, h):
-    ic = fs * 1.05
-    pad = fs * .62
-    w = pad + ic + fs * .45 + text_w(label, fs) + pad
-    out = [f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="{h / 2:.1f}" fill="{t["bg"]}" fill-opacity="{float(t["op"]) * 1.6:.3f}" stroke="{t["line"]}" stroke-width="1.5"/>']
-    ix, iy = x + pad, y + (h - ic) / 2
-    path = icon_path(icon)
-    if path:
-        out.append(f'<svg x="{ix:.1f}" y="{iy:.1f}" width="{ic:.1f}" height="{ic:.1f}" viewBox="0 0 24 24"><path d="{path}" fill="{t["sub"]}"/></svg>')
-    else:  # letter tile for tools without a public icon
-        out.append(f'<rect x="{ix:.1f}" y="{iy:.1f}" width="{ic:.1f}" height="{ic:.1f}" rx="{ic * .22:.1f}" fill="{t["sub"]}"/>'
-                   f'<text x="{ix + ic / 2:.1f}" y="{iy + ic * .72:.1f}" text-anchor="middle" class="PD w700" font-size="{fs * .62:.1f}" fill="{t["on_acc"]}">{E(label[0].upper())}</text>')
-    out.append(f'<text x="{ix + ic + fs * .45:.1f}" y="{y + h / 2 + fs * .36:.1f}" class="PD w500" font-size="{fs}" fill="{t["text"]}">{E(label)}</text>')
-    return "".join(out), w
-
-
-def chip(t, label, icon, fs=22, h=46):
-    _, w = _chip(t, 0, 0, label, icon, fs, h)
-    body, _ = _chip(t, 2, 2, label, icon, fs, h)
-    return svg(int(w + 4), h + 4, body, label)
-
-
-def category_label(t, cat, fs=19):
-    w = int(text_w(cat.upper(), fs) + len(cat) * 1.2 + 4)
-    body = f'<text x="1" y="{fs + 3}" class="PD w700" font-size="{fs}" fill="{t["acc"]}" letter-spacing="1">{E(cat.upper())}</text>'
-    return svg(w, fs + 8, body, cat)
-
-
 def cert_chip(t, name, date, fs=22, h=46):
     """Badge icon, certificate name, acquired date."""
     ic = fs * 1.05
@@ -301,10 +255,6 @@ def main():
         write("timeline-m", theme, timeline_mobile(t))
         for title in PROJECTS:
             write(f"project-{slug(title)}", theme, project_title(t, title))
-        for cat, items in STACK:
-            write(f"label-{slug(cat)}", theme, category_label(t, cat))
-            for label, icon in items:
-                write(f"chip-{slug(label)}", theme, chip(t, label, icon))
         for key, name, date, _ in CERTS:
             write(f"cert-{key}", theme, cert_chip(t, name, date))
     print(f"wrote SVGs to {os.path.normpath(OUT)}")

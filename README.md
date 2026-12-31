@@ -6,7 +6,7 @@
   <img src="./assets/hero-light.svg" width="100%" alt="이현정 Hyunjung Lee. 누가 무엇에 접근할 수 있는지부터 설계합니다. 권한 설계부터 CI까지, 안전하게 굴러가는 서비스를 만듭니다." />
 </picture>
 
-학부 때는 논문과 ISMS-P 모의 컨설팅에서 접근 통제를 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정과 CI·브랜치 보호 규칙으로 직접 구현합니다.
+학부 때는 논문과 ISMS-P 모의 컨설팅에서 접근 통제를 정책으로 다뤘고, 개발을 시작한 뒤로는 Spring Security 설정과 CI, 브랜치 보호 규칙으로 직접 구현합니다.
 
 ## Timeline
 
@@ -15,42 +15,29 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/timeline-m-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="./assets/timeline-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/timeline-light.svg" />
-  <img src="./assets/timeline-light.svg" width="100%" alt="2021 동아리 운영진, SW 교육 봉사. 2022 동아리 공동회장, ACK 최우수상. 2023 ISMS-P 컨설팅, 포렌식 스터디, 해커톤 장려상, KISA 리버싱. 2024 CISC-S 논문, KISA 중급 훈련, 정보처리기사. 2025 학부 졸업, WEARUP, DreamLens, SQLD. 2026 SKALA 4기, TAKI, 리눅스마스터." />
+  <img src="./assets/timeline-light.svg" width="100%" alt="2021 동아리 운영진, SW 교육 봉사. 2022 동아리 공동회장, ACK 최우수상. 2023 ISMS-P 컨설팅, 해커톤 장려상. 2024 CISC-S 논문, 정보처리기사. 2025 학부 졸업, WEARUP, DreamLens. 2026 SKALA 4기, TAKI." />
 </picture>
 
 ## Projects
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-taki-dark.svg" /><img src="./assets/project-taki-light.svg" height="26" alt="TAKI" /></picture>  
-설계 문서·소스코드 보안 취약점 진단 서비스 · SKALA 최종 프로젝트, 5인 팀, 비공개 저장소  
-DevOps/Infra·백엔드 담당. GitHub Actions CI와 브랜치 보호 룰셋 설정  
-`Python` `FastAPI` `LangGraph` `Docker` `Kubernetes`
+설계 문서와 소스코드의 보안 취약점을 진단하는 서비스 (SKALA 최종 프로젝트, 5인 팀, 비공개)  
+DevOps/Infra와 백엔드를 맡아 GitHub Actions CI와 브랜치 보호 룰셋을 설정
 
 <a href="https://github.com/dlkara/DreamLens"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-dreamlens-dark.svg" /><img src="./assets/project-dreamlens-light.svg" height="26" alt="DreamLens" /></picture></a>  
-꿈 해석과 기록 웹 서비스 · 3인 팀, 팀장, 약 1개월  
-LLM 꿈 해석 기능과 월별 리포트 구현  
-`Django` `MySQL` `OpenAI API` `FAISS`
+꿈을 해석하고 기록하는 웹 서비스 (3인 팀, 팀장, 약 1개월)  
+LLM 꿈 해석 기능과 월별 리포트를 구현
 
 <a href="https://github.com/dlkara/WEARUP"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-wearup-dark.svg" /><img src="./assets/project-wearup-light.svg" height="26" alt="WEARUP" /></picture></a>  
-의류 구독·대여 서비스 · 3인 팀, PM, 약 5주  
-Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현  
-`Spring Boot` `Spring Security` `MySQL` `AWS`
+의류 구독과 대여 서비스 (3인 팀, PM, 약 5주)  
+Spring Security로 사용자 유형에 따라 볼 수 있는 페이지와 메뉴를 나눔
 
 ## Tech Stack
 
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/label-backend-dark.svg" /><img src="./assets/label-backend-light.svg" height="18" alt="Backend" /></picture><br />
-<a href="https://openjdk.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-java-dark.svg" /><img src="./assets/chip-java-light.svg" height="34" alt="Java" /></picture></a> <a href="https://spring.io/projects/spring-boot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-spring-boot-dark.svg" /><img src="./assets/chip-spring-boot-light.svg" height="34" alt="Spring Boot" /></picture></a> <a href="https://spring.io/projects/spring-security"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-spring-security-dark.svg" /><img src="./assets/chip-spring-security-light.svg" height="34" alt="Spring Security" /></picture></a> <a href="https://www.python.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-python-dark.svg" /><img src="./assets/chip-python-light.svg" height="34" alt="Python" /></picture></a> <a href="https://www.djangoproject.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-django-dark.svg" /><img src="./assets/chip-django-light.svg" height="34" alt="Django" /></picture></a> <a href="https://fastapi.tiangolo.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-fastapi-dark.svg" /><img src="./assets/chip-fastapi-light.svg" height="34" alt="FastAPI" /></picture></a> <a href="https://www.mysql.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-mysql-dark.svg" /><img src="./assets/chip-mysql-light.svg" height="34" alt="MySQL" /></picture></a> <a href="https://www.postgresql.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-postgresql-dark.svg" /><img src="./assets/chip-postgresql-light.svg" height="34" alt="PostgreSQL" /></picture></a>
-</p>
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/label-devops-dark.svg" /><img src="./assets/label-devops-light.svg" height="18" alt="DevOps" /></picture><br />
-<a href="https://www.docker.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-docker-dark.svg" /><img src="./assets/chip-docker-light.svg" height="34" alt="Docker" /></picture></a> <a href="https://kubernetes.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-kubernetes-dark.svg" /><img src="./assets/chip-kubernetes-light.svg" height="34" alt="Kubernetes" /></picture></a> <a href="https://github.com/features/actions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-github-actions-dark.svg" /><img src="./assets/chip-github-actions-light.svg" height="34" alt="GitHub Actions" /></picture></a> <a href="https://aws.amazon.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-aws-dark.svg" /><img src="./assets/chip-aws-light.svg" height="34" alt="AWS" /></picture></a> <a href="https://www.kernel.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-linux-dark.svg" /><img src="./assets/chip-linux-light.svg" height="34" alt="Linux" /></picture></a>
-</p>
-
-<p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/label-security-dark.svg" /><img src="./assets/label-security-light.svg" height="18" alt="Security" /></picture><br />
-<a href="https://www.wireshark.org"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-wireshark-dark.svg" /><img src="./assets/chip-wireshark-light.svg" height="34" alt="Wireshark" /></picture></a> <a href="https://www.sourceware.org/gdb/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-gdb-dark.svg" /><img src="./assets/chip-gdb-light.svg" height="34" alt="GDB" /></picture></a> <a href="https://hex-rays.com/ida-pro"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-ida-dark.svg" /><img src="./assets/chip-ida-light.svg" height="34" alt="IDA" /></picture></a> <a href="https://x64dbg.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-x64dbg-dark.svg" /><img src="./assets/chip-x64dbg-light.svg" height="34" alt="x64dbg" /></picture></a> <a href="https://www.sleuthkit.org/sleuthkit/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/chip-the-sleuth-kit-dark.svg" /><img src="./assets/chip-the-sleuth-kit-light.svg" height="34" alt="The Sleuth Kit" /></picture></a>
-</p>
+- **Backend**: Java, Spring Boot, Spring Security, Python, Django, FastAPI, MySQL, PostgreSQL
+- **DevOps**: Docker, Kubernetes, GitHub Actions, AWS, Linux
+- **AI**: OpenAI API, LangGraph, FAISS
+- **Security**: Wireshark, GDB, IDA, x64dbg, The Sleuth Kit
 
 <details>
 <summary><h2>Experience &amp; Education</h2></summary>
@@ -90,6 +77,6 @@ Spring Security로 사용자 유형별 페이지·메뉴 접근 분기 구현
 
 ## Contact
 
-채용·협업 문의는 메일로 연락 주세요.
+채용이나 협업 문의는 메일로 연락 주세요.
 
 <a href="mailto:lhj020731@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-dark.svg" /><img src="./assets/contact-light.svg" height="34" alt="Email lhj020731@gmail.com" /></picture></a>

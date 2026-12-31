@@ -1,6 +1,6 @@
 # 프로필 이미지 생성 도구
 
-프로필 README의 배너, 타임라인, 프로젝트명, 기술 칩, 자격증 칩, 연락 버튼은 모두
+프로필 README의 배너, 타임라인, 프로젝트명, 자격증 칩, 연락 버튼은 모두
 `gen_assets.py`가 만든 SVG입니다. 문구나 연도를 바꿀 때는 SVG를 직접 고치지 말고
 이 스크립트의 내용을 고친 뒤 다시 생성하세요.
 
@@ -16,7 +16,7 @@ pip install -r tools/requirements.txt
 npm install --prefix tools
 ```
 
-`tools/node_modules/`에는 Pretendard 글꼴, JetBrains Mono 글꼴, simple-icons 아이콘이 들어갑니다.
+`tools/node_modules/`에는 Pretendard 글꼴과 JetBrains Mono 글꼴이 들어갑니다.
 `.gitignore`에 있어서 저장소에는 올라가지 않습니다.
 
 ## 고치고 다시 만들기
@@ -36,7 +36,6 @@ python tools/gen_assets.py
 | 타임라인 | `TIMELINE` (연도 추가 시 한 줄에 그대로 늘어남) | 타임라인 `alt` 문구 |
 | 프로젝트명 | `PROJECTS` | 프로젝트 제목의 `alt` 문구 (설명·팀 정보·스택은 README.md에서 직접 수정) |
 | 새 프로젝트 추가 | `PROJECTS`에 이름 추가 | 프로젝트 블록 복사 후 파일 이름과 내용 변경 |
-| 기술 추가·삭제 | `STACK` (아이콘은 [simple-icons](https://simpleicons.org) 슬러그, 없으면 `None`) | Tech Stack의 칩 `<a>` 블록과 링크 |
 | 자격증 | `CERTS` | Certifications 줄의 칩 `<a>` 블록 |
 | 이메일 | `EMAIL` | 연락 버튼 링크와 맺음말 |
 | 색 | `THEMES` (라이트·다크 각각) | 없음 |
@@ -45,7 +44,7 @@ python tools/gen_assets.py
 
 - `이름-light.svg`, `이름-dark.svg`: GitHub 테마에 따라 바뀜
 - `이름-m-light.svg`, `이름-m-dark.svg`: 화면 폭 600px 이하(휴대폰)용
-- `chip-기술명`, `label-분야명`, `cert-키`: Tech Stack과 Certifications의 칩
+- `cert-키`: Certifications의 칩
 
 ## 참고
 
