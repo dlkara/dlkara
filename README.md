@@ -35,8 +35,6 @@
 
 </details>
 
----
-
 ### [DreamLens](https://github.com/dlkara/DreamLens)
 
 꿈을 해석하고 기록하는 웹 서비스  
@@ -54,8 +52,6 @@
 <img src="./assets/screens/dreamlens-report.jpg" width="49%" alt="DreamLens 월별 리포트 화면: 꿈 종류별 분포 차트" />
 
 </details>
-
----
 
 ### [WEARUP](https://github.com/dlkara/WEARUP)
 
