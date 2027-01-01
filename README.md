@@ -35,7 +35,7 @@
 
 </details>
 
-### 🔮 [DreamLens](https://github.com/dlkara/DreamLens-secure)
+### 🔮 [DreamLens](https://github.com/dlkara/DreamLens-v2)
 
 꿈을 해석하고 기록하는 웹 서비스  
 `Django` `MySQL` `OpenAI API` `FAISS`
@@ -53,7 +53,7 @@
 
 </details>
 
-### 👕 [WEARUP](https://github.com/dlkara/WEARUP-secure)
+### 👕 [WEARUP](https://github.com/dlkara/WEARUP-v2)
 
 의류 구독과 대여 서비스  
 `Spring Boot` `Spring Security` `MySQL` `AWS`
