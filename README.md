@@ -12,7 +12,7 @@
 
 ## Projects
 
-### TAKI
+### 🔍 TAKI
 
 설계 문서와 소스코드의 보안 취약점을 진단하는 서비스  
 `Python` `FastAPI` `LangGraph` `Docker` `Kubernetes`
@@ -35,7 +35,7 @@
 
 </details>
 
-### [DreamLens](https://github.com/dlkara/DreamLens)
+### 🔮 [DreamLens](https://github.com/dlkara/DreamLens)
 
 꿈을 해석하고 기록하는 웹 서비스  
 `Django` `MySQL` `OpenAI API` `FAISS`
@@ -53,7 +53,7 @@
 
 </details>
 
-### [WEARUP](https://github.com/dlkara/WEARUP)
+### 👕 [WEARUP](https://github.com/dlkara/WEARUP)
 
 의류 구독과 대여 서비스  
 `Spring Boot` `Spring Security` `MySQL` `AWS`
